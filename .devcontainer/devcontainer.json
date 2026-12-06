@@ -1,0 +1,24 @@
+{
+  "name": "Unity Hub Cloud Desktop",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [
+    6080
+  ],
+  "portsAttributes": {
+    "6080": {
+      "label": "Private Linux Desktop",
+      "onAutoForward": "notify",
+      "protocol": "http"
+    }
+  },
+  "runArgs": [
+    "--shm-size=1g"
+  ],
+  "postCreateCommand": "command -v unityhub && command -v google-chrome-stable && xdg-settings set default-web-browser google-chrome.desktop || true"
+}
