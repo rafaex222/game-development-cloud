@@ -20,5 +20,8 @@
   "runArgs": [
     "--shm-size=1g"
   ],
-  "postCreateCommand": "command -v unityhub && command -v google-chrome-stable && xdg-settings set default-web-browser google-chrome.desktop || true"
+  "postCreateCommand": "command -v unityhub && command -v google-chrome-stable && xdg-settings set default-web-browser google-chrome.desktop || true",
+  "containerEnv": {
+    "VNC_RESOLUTION": "1440x768x24"
+  }
 }
