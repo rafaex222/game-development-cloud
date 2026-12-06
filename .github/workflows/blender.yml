@@ -1,0 +1,33 @@
+name: Blender Cloud
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'blender/**'
+      - '.github/workflows/blender.yml'
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --version
+      - name: Create and render 3D scene
+        run: blender --background --factory-startup --python-exit-code 1 --python blender/demo.py
+      - name: Verify outputs
+        run: |
+          cat output/report.json
+          ls -lh output
+      - name: Upload scene and preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-demo
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
