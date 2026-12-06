@@ -77,6 +77,12 @@ scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.5
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
 scene.cycles.samples = 16
+# Ubuntu Blender package lacks OpenImageDenoise; disable it for CPU smoke test.
+scene.cycles.use_denoising = False
+for layer in scene.view_layers:
+    if hasattr(layer.cycles, "use_denoising"):
+        layer.cycles.use_denoising = False
+print("Cycles CPU: denoising disabled")
 scene.render.resolution_x = 960
 scene.render.resolution_y = 720
 scene.render.resolution_percentage = 100
