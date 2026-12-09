@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "unity-portal-importacao01",
+  "description": "Importa o FBX registrado do Portal Astral no projeto Unity isolado, exclusivamente na sessao local ativa. Nao altera jogos existentes.",
+  "steps": [
+    {
+      "tool": "unity_import_fbx",
+      "arguments": {
+        "project": "portal-unity-teste01",
+        "mode": "live",
+        "blender_project": "portal-astral-teste01",
+        "stem": "portal-astral",
+        "asset": "portal-astral"
+      }
+    }
+  ]
+}
