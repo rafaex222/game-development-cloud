@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "unity-live-diagnostico02",
+  "description": "Consulta projeto autorizado, estado da sessao local e erros do adaptador Unity. Somente leitura, nao modifica cenas.",
+  "steps": [
+    {
+      "tool": "unity_project_list",
+      "arguments": {}
+    },
+    {
+      "tool": "unity_editor_status",
+      "arguments": {
+        "project": "portal-unity-teste01"
+      }
+    },
+    {
+      "tool": "unity_console",
+      "arguments": {
+        "project": "portal-unity-teste01"
+      }
+    }
+  ]
+}
