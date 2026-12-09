@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "github-diagnostico-v040",
+  "description": "Teste de transferencia GitHub para o executor local, sem editar projetos.",
+  "steps": [
+    {
+      "tool": "blender_ping",
+      "arguments": {}
+    },
+    {
+      "tool": "unity_editor_status",
+      "arguments": {}
+    }
+  ]
+}
