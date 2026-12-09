@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "unity-portal-preparacao01",
+  "description": "Cria somente um projeto Unity Built-in isolado para testar a importacao do portal. Nao abre o Editor nem altera projetos existentes.",
+  "steps": [
+    {
+      "tool": "unity_project_create",
+      "arguments": {
+        "project": "portal-unity-teste01"
+      }
+    },
+    {
+      "tool": "unity_editor_status",
+      "arguments": {
+        "project": "portal-unity-teste01"
+      }
+    }
+  ]
+}
