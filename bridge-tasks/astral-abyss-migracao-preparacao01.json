@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "astral-abyss-migracao-preparacao01",
+  "description": "Prepara projeto Unity separado para migracao de Astral Abyss V21.4.1. Nao altera o jogo HTML, o projeto de teste ou os assets existentes.",
+  "steps": [
+    {
+      "tool": "unity_project_create",
+      "arguments": {
+        "project": "astral-abyss-unity"
+      }
+    },
+    {
+      "tool": "unity_editor_status",
+      "arguments": {
+        "project": "astral-abyss-unity"
+      }
+    }
+  ]
+}
