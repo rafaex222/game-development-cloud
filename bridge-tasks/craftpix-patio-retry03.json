@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "id": "craftpix-patio-retry03",
+  "description": "Repete a montagem do patio em sessao live apos salvar a cena inicial do Unity. Nao altera jogos existentes.",
+  "steps": [
+    {
+      "tool": "unity_scene_edit",
+      "arguments": {
+        "project": "portal-unity-teste01",
+        "mode": "live",
+        "output": "craftpix-patio-teste01",
+        "actions": [
+          {
+            "op": "primitive",
+            "name": "piso-cp01",
+            "primitive": "Cube",
+            "position": [
+              0,
+              -0.12,
+              0
+            ],
+            "scale": [
+              8,
+              0.24,
+              6
+            ]
+          },
+          {
+            "op": "material",
+            "name": "cp01-piso",
+            "color": [
+              0.27,
+              0.3,
+              0.32
+            ],
+            "smoothness": 0.12
+          },
+          {
+            "op": "apply",
+            "target": "piso-cp01",
+            "asset": "cp01-piso"
+          },
+          {
+            "op": "material",
+            "name": "cp01-mat-medieval",
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "texture": "cp01-medieval",
+            "metallic": 0,
+            "smoothness": 0.15
+          },
+          {
+            "op": "material",
+            "name": "cp01-mat-arvore",
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "texture": "cp01-arvore",
+            "metallic": 0,
+            "smoothness": 0.15
+          },
+          {
+            "op": "material",
+            "name": "cp01-mat-pedra",
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "texture": "cp01-pedra",
+            "metallic": 0,
+            "smoothness": 0.15
+          },
+          {
+            "op": "instantiate",
+            "name": "cp01-barril",
+            "asset": "cp01-barril",
+            "position": [
+              -1.6,
+              0,
+              -0.6
+            ],
+            "rotation": [
+              0,
+              25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "op": "apply",
+            "target": "cp01-barril",
+            "asset": "cp01-mat-medieval"
+          },
+          {
+            "op": "instantiate",
+            "name": "cp01-bau",
+            "asset": "cp01-bau",
+            "position": [
+              0,
+              0,
+              -0.65
+            ],
+            "rotation": [
+              0,
+              -15,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "op": "apply",
+            "target": "cp01-bau",
+            "asset": "cp01-mat-medieval"
+          },
+          {
+            "op": "instantiate",
+            "name": "cp01-arvore",
+            "asset": "cp01-arvore",
+            "position": [
+              -1.9,
+              0,
+              1.45
+            ],
+            "rotation": [
+              0,
+              20,
+              0
+            ],
+            "scale": [
+              0.65,
+              0.65,
+              0.65
+            ]
+          },
+          {
+            "op": "apply",
+            "target": "cp01-arvore",
+            "asset": "cp01-mat-arvore"
+          },
+          {
+            "op": "instantiate",
+            "name": "cp01-pedra",
+            "asset": "cp01-pedra",
+            "position": [
+              1.65,
+              0,
+              0.8
+            ],
+            "rotation": [
+              0,
+              35,
+              0
+            ],
+            "scale": [
+              0.4,
+              0.4,
+              0.4
+            ]
+          },
+          {
+            "op": "apply",
+            "target": "cp01-pedra",
+            "asset": "cp01-mat-pedra"
+          },
+          {
+            "op": "camera",
+            "name": "cp01-camera",
+            "position": [
+              5.7,
+              4.5,
+              -8
+            ],
+            "look_at": [
+              0,
+              1.1,
+              0
+            ],
+            "value": 45
+          },
+          {
+            "op": "light",
+            "name": "cp01-luz-chave",
+            "type": "Directional",
+            "position": [
+              -3,
+              6,
+              -4
+            ],
+            "look_at": [
+              0,
+              0,
+              0
+            ],
+            "color": [
+              1,
+              0.85,
+              0.68
+            ],
+            "value": 1.15
+          },
+          {
+            "op": "light",
+            "name": "cp01-luz-fria",
+            "type": "Directional",
+            "position": [
+              4,
+              3,
+              4
+            ],
+            "look_at": [
+              0,
+              1,
+              0
+            ],
+            "color": [
+              0.48,
+              0.65,
+              1
+            ],
+            "value": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "tool": "unity_scene_query",
+      "arguments": {
+        "project": "portal-unity-teste01",
+        "mode": "live",
+        "scene": "craftpix-patio-teste01"
+      }
+    },
+    {
+      "tool": "unity_capture",
+      "arguments": {
+        "project": "portal-unity-teste01",
+        "mode": "live",
+        "scene": "craftpix-patio-teste01",
+        "camera": "cp01-camera",
+        "width": 640,
+        "height": 360
+      }
+    }
+  ]
+}
